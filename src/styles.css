@@ -460,3 +460,9 @@ button.primary-btn:hover {
     font-size: 1.1rem;
   }
 }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
