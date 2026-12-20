@@ -6,13 +6,16 @@ import {
   SignedOut,
   SignInButton,
   UserButton,
+  useAuth,
   useUser,
 } from '@clerk/clerk-react';
+
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
 export default function App() {
   const { user } = useUser();
+  const { isSignedIn } = useAuth();
   const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
@@ -78,23 +81,24 @@ export default function App() {
             </button>
           </ClerkLoading>
 
-          <ClerkLoaded>
-            <SignedIn>
-              <button
-                className={activeTab === 'saved' ? 'active-tab' : ''}
-                onClick={() => switchTab('saved')}
-              >
-                Saved ({savedIds.length})
-              </button>
-              <UserButton />
-            </SignedIn>
+         <ClerkLoaded>
+  {isSignedIn ? (
+    <>
+      <button
+        className={activeTab === 'saved' ? 'active-tab' : ''}
+        onClick={() => switchTab('saved')}
+      >
+        Saved ({savedIds.length})
+      </button>
+      <UserButton />
+    </>
+  ) : (
+    <SignInButton mode="modal">
+      <button className="primary-btn">Sign In</button>
+    </SignInButton>
+  )}
+</ClerkLoaded>
 
-            <SignedOut>
-              <SignInButton mode="modal">
-                <button className="primary-btn">Sign In</button>
-              </SignInButton>
-            </SignedOut>
-          </ClerkLoaded>
         </nav>
       </header>
 
