@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   UserButton,
   useAuth,
@@ -17,19 +17,50 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isLoaded && isSignedIn && user) {
+      const cloudSaved = user.unsafeMetadata?.savedIds;
+      if (Array.isArray(cloudSaved)) {
+        setSavedIds(cloudSaved.filter((id): id is string => typeof id === 'string'));
+      }
+    } else if (isLoaded && !isSignedIn) {
+      setSavedIds([]);
+    }
+  }, [isLoaded, isSignedIn, user]);
 
   const handleSignIn = () => {
     if (clerk.loaded) {
       clerk.openSignIn();
     } else {
-      window.location.href = 'https://localplayer.dev';
+      window.location.href = 'https://accounts.mcutilz.localplayer.dev/sign-in';
     }
   };
 
-  const toggleSave = (id: string) => {
-    setSavedIds((prev: string[]) =>
-      prev.includes(id) ? prev.filter((item: string) => item !== id) : [...prev, id]
-    );
+  const toggleSave = async (id: string) => {
+    if (!user || isSyncing) return;
+
+    const previousIds = savedIds;
+    const updatedIds = previousIds.includes(id)
+      ? previousIds.filter((item) => item !== id)
+      : [...previousIds, id];
+
+    setSavedIds(updatedIds);
+    setIsSyncing(true);
+
+    try {
+      await user.updateMetadata({
+        unsafeMetadata: {
+          savedIds: updatedIds,
+        },
+      });
+    } catch (error) {
+      console.error('Failed to sync bookmarks:', error);
+      setSavedIds(previousIds);
+    } finally {
+      setIsSyncing(false);
+    }
   };
 
   const filteredRecipes = RECIPES.filter((recipe) => {
@@ -80,7 +111,7 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-                  {isLoaded && isSignedIn ? (
+          {isLoaded && isSignedIn ? (
             <>
               <button
                 className={activeTab === 'saved' ? 'active-tab' : ''}
@@ -97,7 +128,6 @@ export default function App() {
               {isLoaded ? 'Sign In' : 'Loading...'}
             </button>
           )}
-
         </nav>
       </header>
 
@@ -105,13 +135,14 @@ export default function App() {
         {isLoaded && isSignedIn ? (
           <div className="auth-banner">
             <div>
-              Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
+              Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>.{' '}
+              {isSyncing ? 'Syncing bookmarks to cloud...' : 'Your cloud bookmarks are active.'}
             </div>
           </div>
         ) : (
           <div className="auth-banner">
             <div>
-              <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
+              <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques across devices.
             </div>
             <button className="primary-btn" onClick={handleSignIn}>
               Log In / Register
@@ -212,8 +243,12 @@ export default function App() {
                     </div>
 
                     {isLoaded && isSignedIn && (
-                      <button onClick={() => toggleSave(recipe.id)}>
-                        {savedIds.includes(recipe.id) ? 'Remove Bookmark' : 'Bookmark Recipe'}
+                      <button
+                        className={savedIds.includes(recipe.id) ? 'active-tab' : ''}
+                        onClick={() => toggleSave(recipe.id)}
+                        disabled={isSyncing}
+                      >
+                        {savedIds.includes(recipe.id) ? 'Saved (Remove)' : 'Bookmark Recipe'}
                       </button>
                     )}
                   </article>
@@ -244,8 +279,12 @@ export default function App() {
                   </ol>
 
                   {isLoaded && isSignedIn && (
-                    <button onClick={() => toggleSave(tech.id)}>
-                      {savedIds.includes(tech.id) ? 'Remove Bookmark' : 'Bookmark Guide'}
+                    <button
+                      className={savedIds.includes(tech.id) ? 'active-tab' : ''}
+                      onClick={() => toggleSave(tech.id)}
+                      disabled={isSyncing}
+                    >
+                      {savedIds.includes(tech.id) ? 'Saved (Remove)' : 'Bookmark Guide'}
                     </button>
                   )}
                 </article>
