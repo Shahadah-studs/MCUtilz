@@ -8,16 +8,30 @@ import {
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
+type BiomeTheme = 'overworld' | 'nether' | 'end';
+
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
   const clerk = useClerk();
 
-  const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
+  const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'portal' | 'saved'>('recipes');
+  const [biomeTheme, setBiomeTheme] = useState<BiomeTheme>('overworld');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+
+  // Nether Portal Coordinate Linker State
+  const [coordMode, setCoordMode] = useState<'toNether' | 'toOverworld'>('toNether');
+  const [inputX, setInputX] = useState<string>('0');
+  const [inputY, setInputY] = useState<string>('64');
+  const [inputZ, setInputZ] = useState<string>('0');
+  const [copiedCmd, setCopiedCmd] = useState<boolean>(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', biomeTheme);
+  }, [biomeTheme]);
 
   useEffect(() => {
     if (isLoaded && isSignedIn && user) {
@@ -63,6 +77,24 @@ export default function App() {
     }
   };
 
+  const parsedX = Number(inputX) || 0;
+  const parsedY = Number(inputY) || 64;
+  const parsedZ = Number(inputZ) || 0;
+
+  const targetX =
+    coordMode === 'toNether' ? Math.round(parsedX / 8) : Math.round(parsedX * 8);
+  const targetZ =
+    coordMode === 'toNether' ? Math.round(parsedZ / 8) : Math.round(parsedZ * 8);
+  const targetDimension =
+    coordMode === 'toNether' ? 'minecraft:the_nether' : 'minecraft:overworld';
+  const tpCommand = `/execute in ${targetDimension} run tp @s ${targetX} ${parsedY} ${targetZ}`;
+
+  const handleCopyCommand = () => {
+    navigator.clipboard.writeText(tpCommand);
+    setCopiedCmd(true);
+    setTimeout(() => setCopiedCmd(false), 2000);
+  };
+
   const filteredRecipes = RECIPES.filter((recipe) => {
     const matchesSearch =
       recipe.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -83,7 +115,7 @@ export default function App() {
     return matchesSearch && matchesCategory && matchesSaved;
   });
 
-  const switchTab = (tab: 'recipes' | 'guides' | 'saved') => {
+  const switchTab = (tab: 'recipes' | 'guides' | 'portal' | 'saved') => {
     setActiveTab(tab);
     setCategoryFilter('All');
     setSearchQuery('');
@@ -110,6 +142,12 @@ export default function App() {
           >
             Techniques &amp; Guides
           </button>
+          <button
+            className={activeTab === 'portal' ? 'active-tab' : ''}
+            onClick={() => switchTab('portal')}
+          >
+            Portal Linker
+          </button>
 
           {isLoaded && isSignedIn ? (
             <>
@@ -131,12 +169,36 @@ export default function App() {
         </nav>
       </header>
 
+      <div className="biome-bar">
+        <span className="biome-label">Dimension Theme:</span>
+        <div className="biome-buttons">
+          <button
+            className={biomeTheme === 'overworld' ? 'active-tab' : ''}
+            onClick={() => setBiomeTheme('overworld')}
+          >
+            Overworld
+          </button>
+          <button
+            className={biomeTheme === 'nether' ? 'active-tab' : ''}
+            onClick={() => setBiomeTheme('nether')}
+          >
+            Nether
+          </button>
+          <button
+            className={biomeTheme === 'end' ? 'active-tab' : ''}
+            onClick={() => setBiomeTheme('end')}
+          >
+            The End
+          </button>
+        </div>
+      </div>
+
       <main className="main-content">
         {isLoaded && isSignedIn ? (
           <div className="auth-banner">
             <div>
               Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>.{' '}
-              {isSyncing ? 'Syncing bookmarks to cloud...' : 'MineUtilz is ready for you.'}
+              {isSyncing ? 'Syncing bookmarks to cloud...' : 'Your cloud bookmarks are active.'}
             </div>
           </div>
         ) : (
@@ -150,45 +212,128 @@ export default function App() {
           </div>
         )}
 
-        <div className="toolbar">
-          <input
-            type="text"
-            className="search-input"
-            placeholder="Search recipes, items, or techniques..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
+        {activeTab === 'portal' && (
+          <section className="portal-section">
+            <article className="card portal-card">
+              <div className="card-header">
+                <h3>Nether Portal Coordinate Linker</h3>
+                <span className="tag">1 : 8 Ratio</span>
+              </div>
+              <p className="card-desc">
+                Convert coordinates between the Overworld and the Nether to link portals 1-to-1 without accidental cross-linking.
+              </p>
 
-          {activeTab === 'recipes' && (
-            <select
-              className="filter-select"
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-            >
-              <option value="All">All Recipe Categories</option>
-              <option value="Tools">Tools</option>
-              <option value="Weapons">Weapons</option>
-              <option value="Redstone">Redstone</option>
-              <option value="Utility">Utility</option>
-              <option value="Survival">Survival</option>
-            </select>
-          )}
+              <div className="portal-mode-switch">
+                <button
+                  className={coordMode === 'toNether' ? 'active-tab' : ''}
+                  onClick={() => setCoordMode('toNether')}
+                >
+                  Overworld =&gt; Nether (Divide by 8)
+                </button>
+                <button
+                  className={coordMode === 'toOverworld' ? 'active-tab' : ''}
+                  onClick={() => setCoordMode('toOverworld')}
+                >
+                  Nether =&gt; Overworld (Multiply by 8)
+                </button>
+              </div>
 
-          {activeTab === 'guides' && (
-            <select
-              className="filter-select"
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-            >
-              <option value="All">All Technique Categories</option>
-              <option value="Movement">Movement</option>
-              <option value="Combat">Combat</option>
-              <option value="Mining">Mining</option>
-              <option value="Farming">Farming</option>
-              <option value="Endgame">Endgame</option>
-            </select>
-          )}
-        </div>
+              <div className="coord-inputs-grid">
+                <label className="coord-field">
+                  <span>{coordMode === 'toNether' ? 'Overworld X' : 'Nether X'}</span>
+                  <input
+                    type="number"
+                    className="search-input"
+                    value={inputX}
+                    onChange={(e) => setInputX(e.target.value)}
+                  />
+                </label>
+
+                <label className="coord-field">
+                  <span>Y Height (Optional)</span>
+                  <input
+                    type="number"
+                    className="search-input"
+                    value={inputY}
+                    onChange={(e) => setInputY(e.target.value)}
+                  />
+                </label>
+
+                <label className="coord-field">
+                  <span>{coordMode === 'toNether' ? 'Overworld Z' : 'Nether Z'}</span>
+                  <input
+                    type="number"
+                    className="search-input"
+                    value={inputZ}
+                    onChange={(e) => setInputZ(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <div className="portal-result-box">
+                <div className="portal-result-header">
+                  {coordMode === 'toNether'
+                    ? 'Build Your Nether-Side Portal At:'
+                    : 'Build Your Overworld-Side Portal At:'}
+                </div>
+                <div className="portal-coords-display">
+                  <span>X: <strong>{targetX}</strong></span>
+                  <span>Y: <strong>{parsedY}</strong></span>
+                  <span>Z: <strong>{targetZ}</strong></span>
+                </div>
+
+                <div className="command-bar">
+                  <code>{tpCommand}</code>
+                  <button className="primary-btn" onClick={handleCopyCommand}>
+                    {copiedCmd ? 'Copied!' : 'Copy Command'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+        )}
+
+        {activeTab !== 'portal' && (
+          <div className="toolbar">
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search recipes, items, or techniques..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+
+            {activeTab === 'recipes' && (
+              <select
+                className="filter-select"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+              >
+                <option value="All">All Recipe Categories</option>
+                <option value="Tools">Tools</option>
+                <option value="Weapons">Weapons</option>
+                <option value="Redstone">Redstone</option>
+                <option value="Utility">Utility</option>
+                <option value="Survival">Survival</option>
+              </select>
+            )}
+
+            {activeTab === 'guides' && (
+              <select
+                className="filter-select"
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+              >
+                <option value="All">All Technique Categories</option>
+                <option value="Movement">Movement</option>
+                <option value="Combat">Combat</option>
+                <option value="Mining">Mining</option>
+                <option value="Farming">Farming</option>
+                <option value="Endgame">Endgame</option>
+              </select>
+            )}
+          </div>
+        )}
 
         {(activeTab === 'recipes' || activeTab === 'saved') && (
           <section>
