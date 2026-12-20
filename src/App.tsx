@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ClerkLoaded,
   ClerkLoading,
@@ -7,20 +8,19 @@ import {
   UserButton,
   useUser,
 } from '@clerk/clerk-react';
-
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
 export default function App() {
   const { user } = useUser();
   const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const toggleSave = (id: string) => {
-    setSavedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    setSavedIds((prev: string[]) =>
+      prev.includes(id) ? prev.filter((item: string) => item !== id) : [...prev, id]
     );
   };
 
@@ -72,67 +72,53 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-          <SignedIn>
-            <button
-              className={activeTab === 'saved' ? 'active-tab' : ''}
-              onClick={() => switchTab('saved')}
-            >
-              Saved ({savedIds.length})
+          <ClerkLoading>
+            <button className="primary-btn" disabled>
+              Loading Auth...
             </button>
-            <UserButton />
-          </SignedIn>
+          </ClerkLoading>
 
-          <SignedOut>
-            <SignInButton mode="modal">
-              <button className="primary-btn">Sign In</button>
-            </SignInButton>
-          </SignedOut>
-        <ClerkLoading>
-  <button className="primary-btn" disabled>
-    Loading Auth...
-  </button>
-</ClerkLoading>
+          <ClerkLoaded>
+            <SignedIn>
+              <button
+                className={activeTab === 'saved' ? 'active-tab' : ''}
+                onClick={() => switchTab('saved')}
+              >
+                Saved ({savedIds.length})
+              </button>
+              <UserButton />
+            </SignedIn>
 
-<ClerkLoaded>
-  <SignedIn>
-    <button
-      className={activeTab === 'saved' ? 'active-tab' : ''}
-      onClick={() => switchTab('saved')}
-    >
-      Saved ({savedIds.length})
-    </button>
-    <UserButton />
-  </SignedIn>
-
-  <SignedOut>
-    <SignInButton mode="modal">
-      <button className="primary-btn">Sign In</button>
-    </SignInButton>
-  </SignedOut>
-</ClerkLoaded>
-
+            <SignedOut>
+              <SignInButton mode="modal">
+                <button className="primary-btn">Sign In</button>
+              </SignInButton>
+            </SignedOut>
+          </ClerkLoaded>
         </nav>
       </header>
 
       <main className="main-content">
-        <SignedOut>
-          <div className="auth-banner">
-            <div>
-              <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
+        <ClerkLoaded>
+          <SignedOut>
+            <div className="auth-banner">
+              <div>
+                <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
+              </div>
+              <SignInButton mode="modal">
+                <button className="primary-btn">Log In / Register</button>
+              </SignInButton>
             </div>
-            <SignInButton mode="modal">
-              <button className="primary-btn">Log In / Register</button>
-            </SignInButton>
-          </div>
-        </SignedOut>
+          </SignedOut>
 
-        <SignedIn>
-          <div className="auth-banner">
-            <div>
-              Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
+          <SignedIn>
+            <div className="auth-banner">
+              <div>
+                Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
+              </div>
             </div>
-          </div>
-        </SignedIn>
+          </SignedIn>
+        </ClerkLoaded>
 
         <div className="toolbar">
           <input
@@ -288,4 +274,5 @@ export default function App() {
       </footer>
     </div>
   );
+
 }
