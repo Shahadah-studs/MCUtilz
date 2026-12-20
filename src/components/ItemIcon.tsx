@@ -1,0 +1,178 @@
+interface ItemIconProps {
+  name: string;
+  size?: number;
+}
+
+export function ItemIcon({ name, size = 34 }: ItemIconProps) {
+  const renderArt = () => {
+    switch (name) {
+      case 'Planks':
+        return (
+          <>
+            <rect x="1" y="1" width="14" height="14" fill="#B88746" />
+            <rect x="1" y="1" width="14" height="1" fill="#D4A359" />
+            <rect x="1" y="4" width="14" height="1" fill="#8C622B" />
+            <rect x="1" y="8" width="14" height="1" fill="#8C622B" />
+            <rect x="1" y="12" width="14" height="1" fill="#8C622B" />
+            <rect x="7" y="1" width="1" height="3" fill="#8C622B" />
+            <rect x="11" y="5" width="1" height="3" fill="#8C622B" />
+            <rect x="4" y="9" width="1" height="3" fill="#8C622B" />
+          </>
+        );
+      case 'Stick':
+        return (
+          <>
+            <rect x="11" y="2" width="2" height="2" fill="#8C622B" />
+            <rect x="9" y="4" width="2" height="2" fill="#6E4B1E" />
+            <rect x="7" y="6" width="2" height="2" fill="#8C622B" />
+            <rect x="5" y="8" width="2" height="2" fill="#6E4B1E" />
+            <rect x="3" y="10" width="2" height="2" fill="#8C622B" />
+            <rect x="2" y="12" width="2" height="2" fill="#523614" />
+          </>
+        );
+      case 'Diamond':
+        return (
+          <>
+            <rect x="5" y="2" width="6" height="2" fill="#8CF4E2" />
+            <rect x="3" y="4" width="10" height="3" fill="#4AEDD9" />
+            <rect x="4" y="7" width="8" height="3" fill="#2BC7B5" />
+            <rect x="5" y="10" width="6" height="2" fill="#1D9688" />
+            <rect x="7" y="12" width="2" height="2" fill="#146E63" />
+            <rect x="5" y="4" width="2" height="2" fill="#D4FFF8" />
+          </>
+        );
+      case 'Iron Ingot':
+        return (
+          <>
+            <rect x="4" y="4" width="8" height="2" fill="#FFFFFF" />
+            <rect x="3" y="6" width="10" height="4" fill="#D8D8D8" />
+            <rect x="2" y="10" width="12" height="2" fill="#9E9E9E" />
+            <rect x="4" y="5" width="6" height="1" fill="#E6E6E6" />
+          </>
+        );
+      case 'Cobblestone':
+        return (
+          <>
+            <rect x="1" y="1" width="14" height="14" fill="#7A7A7A" />
+            <rect x="2" y="2" width="5" height="4" fill="#9E9E9E" />
+            <rect x="8" y="2" width="6" height="5" fill="#636363" />
+            <rect x="2" y="7" width="6" height="4" fill="#595959" />
+            <rect x="9" y="8" width="5" height="6" fill="#969696" />
+            <rect x="2" y="12" width="6" height="2" fill="#8C8C8C" />
+          </>
+        );
+      case 'Redstone':
+        return (
+          <>
+            <rect x="6" y="3" width="4" height="2" fill="#FF3333" />
+            <rect x="4" y="5" width="8" height="4" fill="#D90000" />
+            <rect x="3" y="9" width="10" height="3" fill="#990000" />
+            <rect x="6" y="6" width="2" height="2" fill="#FF8080" />
+          </>
+        );
+      case 'Obsidian':
+        return (
+          <>
+            <rect x="1" y="1" width="14" height="14" fill="#1B1229" />
+            <rect x="3" y="3" width="4" height="3" fill="#3B2754" />
+            <rect x="9" y="4" width="4" height="4" fill="#100A1A" />
+            <rect x="4" y="9" width="5" height="4" fill="#2C1D40" />
+            <rect x="10" y="10" width="3" height="3" fill="#4D336E" />
+          </>
+        );
+      case 'Book':
+        return (
+          <>
+            <rect x="3" y="2" width="10" height="12" fill="#6B3E1D" />
+            <rect x="4" y="3" width="8" height="10" fill="#8C5227" />
+            <rect x="5" y="4" width="6" height="8" fill="#F2EAD8" />
+            <rect x="4" y="2" width="2" height="12" fill="#4A2912" />
+          </>
+        );
+      case 'Chest':
+        return (
+          <>
+            <rect x="2" y="2" width="12" height="12" fill="#A67432" />
+            <rect x="2" y="2" width="12" height="1" fill="#4A3214" />
+            <rect x="2" y="13" width="12" height="1" fill="#4A3214" />
+            <rect x="2" y="2" width="1" height="12" fill="#4A3214" />
+            <rect x="13" y="2" width="1" height="12" fill="#4A3214" />
+            <rect x="2" y="6" width="12" height="1" fill="#4A3214" />
+            <rect x="7" y="5" width="2" height="3" fill="#D9D9D9" />
+          </>
+        );
+      case 'Crafting Table':
+        return (
+          <>
+            <rect x="1" y="1" width="14" height="4" fill="#8C5227" />
+            <rect x="3" y="2" width="2" height="2" fill="#4A2912" />
+            <rect x="7" y="2" width="2" height="2" fill="#4A2912" />
+            <rect x="11" y="2" width="2" height="2" fill="#4A2912" />
+            <rect x="1" y="5" width="14" height="10" fill="#B88746" />
+            <rect x="4" y="6" width="3" height="4" fill="#6E4B1E" />
+            <rect x="9" y="6" width="3" height="4" fill="#6E4B1E" />
+          </>
+        );
+      case 'Diamond Pickaxe':
+        return (
+          <>
+            <rect x="4" y="2" width="8" height="2" fill="#4AEDD9" />
+            <rect x="2" y="4" width="3" height="2" fill="#2BC7B5" />
+            <rect x="11" y="4" width="3" height="2" fill="#2BC7B5" />
+            <rect x="7" y="4" width="2" height="10" fill="#8C622B" />
+          </>
+        );
+      case 'Shield':
+        return (
+          <>
+            <rect x="3" y="2" width="10" height="9" fill="#B88746" />
+            <rect x="4" y="11" width="8" height="2" fill="#9E9E9E" />
+            <rect x="6" y="13" width="4" height="2" fill="#9E9E9E" />
+            <rect x="3" y="2" width="10" height="1" fill="#D8D8D8" />
+            <rect x="7" y="4" width="2" height="6" fill="#7A7A7A" />
+          </>
+        );
+      case 'Piston':
+        return (
+          <>
+            <rect x="1" y="1" width="14" height="4" fill="#B88746" />
+            <rect x="1" y="5" width="14" height="10" fill="#7A7A7A" />
+            <rect x="5" y="7" width="6" height="5" fill="#D90000" />
+          </>
+        );
+      case 'Enchanting Table':
+        return (
+          <>
+            <rect x="1" y="6" width="14" height="9" fill="#1B1229" />
+            <rect x="1" y="5" width="14" height="2" fill="#B32424" />
+            <rect x="2" y="6" width="2" height="2" fill="#4AEDD9" />
+            <rect x="12" y="6" width="2" height="2" fill="#4AEDD9" />
+            <rect x="5" y="2" width="6" height="3" fill="#F2EAD8" />
+          </>
+        );
+      case 'Hopper':
+        return (
+          <>
+            <rect x="2" y="2" width="12" height="4" fill="#636363" />
+            <rect x="4" y="6" width="8" height="4" fill="#4F4F4F" />
+            <rect x="6" y="10" width="4" height="4" fill="#3B3B3B" />
+            <rect x="4" y="3" width="8" height="2" fill="#262626" />
+          </>
+        );
+      default:
+        return <rect x="2" y="2" width="12" height="12" fill="#8C8C8C" />;
+    }
+  };
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      aria-label={name}
+    >
+      {renderArt()}
+    </svg>
+  );
+}
