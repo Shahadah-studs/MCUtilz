@@ -1,7 +1,7 @@
 export interface Recipe {
   id: string;
   name: string;
-  category: 'Tools' | 'Weapons' | 'Redstone' | 'Utility' | 'Survival';
+  category: 'Tools' | 'Weapons' | 'Armor' | 'Redstone' | 'Utility' | 'Survival' | 'Blocks';
   outputCount: number;
   description: string;
   grid: (string | null)[];
@@ -16,78 +16,134 @@ export interface Technique {
   steps: string[];
 }
 
-export const RECIPES: Recipe[] = [
+const TOOL_TIERS = [
+  { tier: 'Wooden', mat: 'Planks' },
+  { tier: 'Stone', mat: 'Cobblestone' },
+  { tier: 'Iron', mat: 'Iron Ingot' },
+  { tier: 'Golden', mat: 'Gold Ingot' },
+  { tier: 'Diamond', mat: 'Diamond' },
+];
+
+const GENERATED_TOOLS: Recipe[] = TOOL_TIERS.flatMap(({ tier, mat }) => [
+  {
+    id: `${tier.toLowerCase()}-pickaxe`,
+    name: `${tier} Pickaxe`,
+    category: 'Tools',
+    outputCount: 1,
+    description: `Standard ${tier.toLowerCase()}-tier mining tool for stone and ores.`,
+    grid: [mat, mat, mat, null, 'Stick', null, null, 'Stick', null],
+  },
+  {
+    id: `${tier.toLowerCase()}-axe`,
+    name: `${tier} Axe`,
+    category: 'Tools',
+    outputCount: 1,
+    description: `Chops logs and wooden blocks rapidly; deals high melee damage.`,
+    grid: [mat, mat, null, mat, 'Stick', null, null, 'Stick', null],
+  },
+  {
+    id: `${tier.toLowerCase()}-shovel`,
+    name: `${tier} Shovel`,
+    category: 'Tools',
+    outputCount: 1,
+    description: `Digs dirt, sand, gravel, clay, and snow efficiently.`,
+    grid: [null, mat, null, null, 'Stick', null, null, 'Stick', null],
+  },
+  {
+    id: `${tier.toLowerCase()}-hoe`,
+    name: `${tier} Hoe`,
+    category: 'Tools',
+    outputCount: 1,
+    description: `Tills farmland for crops and clears sculk, leaves, and hay bales quickly.`,
+    grid: [mat, mat, null, null, 'Stick', null, null, 'Stick', null],
+  },
+  {
+    id: `${tier.toLowerCase()}-sword`,
+    name: `${tier} Sword`,
+    category: 'Weapons',
+    outputCount: 1,
+    description: `Primary ${tier.toLowerCase()}-tier melee weapon with sweep attacks.`,
+    grid: [null, mat, null, null, mat, null, null, 'Stick', null],
+  },
+]);
+
+const ARMOR_TIERS = [
+  { tier: 'Leather', mat: 'Leather' },
+  { tier: 'Iron', mat: 'Iron Ingot' },
+  { tier: 'Golden', mat: 'Gold Ingot' },
+  { tier: 'Diamond', mat: 'Diamond' },
+];
+
+const GENERATED_ARMOR: Recipe[] = ARMOR_TIERS.flatMap(({ tier, mat }) => [
+  {
+    id: `${tier.toLowerCase()}-helmet`,
+    name: `${tier} Helmet`,
+    category: 'Armor',
+    outputCount: 1,
+    description: `Head protection crafted from ${mat}.`,
+    grid: [mat, mat, mat, mat, null, mat, null, null, null],
+  },
+  {
+    id: `${tier.toLowerCase()}-chestplate`,
+    name: `${tier} Chestplate`,
+    category: 'Armor',
+    outputCount: 1,
+    description: `Highest defense torso armor crafted from ${mat}.`,
+    grid: [mat, null, mat, mat, mat, mat, mat, mat, mat],
+  },
+  {
+    id: `${tier.toLowerCase()}-leggings`,
+    name: `${tier} Leggings`,
+    category: 'Armor',
+    outputCount: 1,
+    description: `Leg armor crafted from ${mat}.`,
+    grid: [mat, mat, mat, mat, null, mat, mat, null, mat],
+  },
+  {
+    id: `${tier.toLowerCase()}-boots`,
+    name: `${tier} Boots`,
+    category: 'Armor',
+    outputCount: 1,
+    description: `Footwear protection crafted from ${mat}.`,
+    grid: [null, null, null, mat, null, mat, mat, null, mat],
+  },
+]);
+
+const STORAGE_BLOCKS = [
+  { name: 'Coal Block', mat: 'Coal' },
+  { name: 'Iron Block', mat: 'Iron Ingot' },
+  { name: 'Gold Block', mat: 'Gold Ingot' },
+  { name: 'Diamond Block', mat: 'Diamond' },
+  { name: 'Emerald Block', mat: 'Emerald' },
+  { name: 'Redstone Block', mat: 'Redstone' },
+  { name: 'Lapis Block', mat: 'Lapis Lazuli' },
+];
+
+const GENERATED_BLOCKS: Recipe[] = STORAGE_BLOCKS.map(({ name, mat }) => ({
+  id: name.toLowerCase().replace(/\s+/g, '-'),
+  name,
+  category: 'Blocks',
+  outputCount: 1,
+  description: `Compacts 9 ${mat} into 1 solid storage block (also powers Beacons).`,
+  grid: [mat, mat, mat, mat, mat, mat, mat, mat, mat],
+}));
+
+const CORE_RECIPES: Recipe[] = [
   {
     id: 'crafting-table',
     name: 'Crafting Table',
     category: 'Utility',
     outputCount: 1,
     description: 'Unlocks the 3x3 crafting grid required for advanced items.',
-    grid: [
-      'Planks', 'Planks', null,
-      'Planks', 'Planks', null,
-      null, null, null,
-    ],
+    grid: ['Planks', 'Planks', null, 'Planks', 'Planks', null, null, null, null],
   },
   {
-    id: 'diamond-pickaxe',
-    name: 'Diamond Pickaxe',
-    category: 'Tools',
-    outputCount: 1,
-    description: 'Mines Obsidian and Ancient Debris. Required to reach the Nether.',
-    grid: [
-      'Diamond', 'Diamond', 'Diamond',
-      null, 'Stick', null,
-      null, 'Stick', null,
-    ],
-  },
-  {
-    id: 'shield',
-    name: 'Shield',
-    category: 'Weapons',
-    outputCount: 1,
-    description: 'Blocks 100% of standard melee and projectile damage when crouching.',
-    grid: [
-      'Planks', 'Iron Ingot', 'Planks',
-      'Planks', 'Planks', 'Planks',
-      null, 'Planks', null,
-    ],
-  },
-  {
-    id: 'piston',
-    name: 'Piston',
-    category: 'Redstone',
-    outputCount: 1,
-    description: 'Pushes up to 12 blocks in a single direction when powered by Redstone.',
-    grid: [
-      'Planks', 'Planks', 'Planks',
-      'Cobblestone', 'Iron Ingot', 'Cobblestone',
-      'Cobblestone', 'Redstone', 'Cobblestone',
-    ],
-  },
-  {
-    id: 'enchanting-table',
-    name: 'Enchanting Table',
+    id: 'stick',
+    name: 'Stick',
     category: 'Utility',
-    outputCount: 1,
-    description: 'Spends experience levels and Lapis Lazuli to upgrade tools and armor.',
-    grid: [
-      null, 'Book', null,
-      'Diamond', 'Obsidian', 'Diamond',
-      'Obsidian', 'Obsidian', 'Obsidian',
-    ],
-  },
-  {
-    id: 'hopper',
-    name: 'Hopper',
-    category: 'Redstone',
-    outputCount: 1,
-    description: 'Collects dropped items above it and transfers them into adjacent containers.',
-    grid: [
-      'Iron Ingot', null, 'Iron Ingot',
-      'Iron Ingot', 'Chest', 'Iron Ingot',
-      null, 'Iron Ingot', null,
-    ],
+    outputCount: 4,
+    description: 'Essential handle material for tools, torches, ladders, and rails.',
+    grid: [null, 'Planks', null, null, 'Planks', null, null, null, null],
   },
   {
     id: 'torch',
@@ -95,11 +151,7 @@ export const RECIPES: Recipe[] = [
     category: 'Survival',
     outputCount: 4,
     description: 'Emits light level 14 to illuminate caves and prevent hostile mob spawns.',
-    grid: [
-      null, 'Coal', null,
-      null, 'Stick', null,
-      null, null, null,
-    ],
+    grid: [null, 'Coal', null, null, 'Stick', null, null, null, null],
   },
   {
     id: 'furnace',
@@ -107,11 +159,15 @@ export const RECIPES: Recipe[] = [
     category: 'Utility',
     outputCount: 1,
     description: 'Smelts raw ores into ingots, cooks food, and turns sand into glass.',
-    grid: [
-      'Cobblestone', 'Cobblestone', 'Cobblestone',
-      'Cobblestone', null, 'Cobblestone',
-      'Cobblestone', 'Cobblestone', 'Cobblestone',
-    ],
+    grid: ['Cobblestone', 'Cobblestone', 'Cobblestone', 'Cobblestone', null, 'Cobblestone', 'Cobblestone', 'Cobblestone', 'Cobblestone'],
+  },
+  {
+    id: 'chest',
+    name: 'Chest',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Stores 27 stacks of items; combines into a 54-slot Double Chest.',
+    grid: ['Planks', 'Planks', 'Planks', 'Planks', null, 'Planks', 'Planks', 'Planks', 'Planks'],
   },
   {
     id: 'bed',
@@ -119,11 +175,15 @@ export const RECIPES: Recipe[] = [
     category: 'Survival',
     outputCount: 1,
     description: 'Lets players skip the night and sets their respawn point.',
-    grid: [
-      null, null, null,
-      'Wool', 'Wool', 'Wool',
-      'Planks', 'Planks', 'Planks',
-    ],
+    grid: [null, null, null, 'Wool', 'Wool', 'Wool', 'Planks', 'Planks', 'Planks'],
+  },
+  {
+    id: 'shield',
+    name: 'Shield',
+    category: 'Weapons',
+    outputCount: 1,
+    description: 'Blocks 100% of standard melee and projectile damage when crouching.',
+    grid: ['Planks', 'Iron Ingot', 'Planks', 'Planks', 'Planks', 'Planks', null, 'Planks', null],
   },
   {
     id: 'bow',
@@ -131,11 +191,15 @@ export const RECIPES: Recipe[] = [
     category: 'Weapons',
     outputCount: 1,
     description: 'Fires arrows over long distances to eliminate Creepers and Skeletons safely.',
-    grid: [
-      null, 'Stick', 'String',
-      'Stick', null, 'String',
-      null, 'Stick', 'String',
-    ],
+    grid: [null, 'Stick', 'String', 'Stick', null, 'String', null, 'Stick', 'String'],
+  },
+  {
+    id: 'arrow',
+    name: 'Arrow',
+    category: 'Weapons',
+    outputCount: 4,
+    description: 'Ammunition for Bows and Crossbows.',
+    grid: [null, 'Flint', null, null, 'Stick', null, null, 'Feather', null],
   },
   {
     id: 'bucket',
@@ -143,11 +207,23 @@ export const RECIPES: Recipe[] = [
     category: 'Tools',
     outputCount: 1,
     description: 'Carries Water, Lava, Milk, or Powder Snow. Essential for MLG water clutches.',
-    grid: [
-      null, null, null,
-      'Iron Ingot', null, 'Iron Ingot',
-      null, 'Iron Ingot', null,
-    ],
+    grid: [null, null, null, 'Iron Ingot', null, 'Iron Ingot', null, 'Iron Ingot', null],
+  },
+  {
+    id: 'flint-and-steel',
+    name: 'Flint and Steel',
+    category: 'Tools',
+    outputCount: 1,
+    description: 'Lights fires and activates Nether Portals.',
+    grid: [null, null, null, 'Iron Ingot', null, null, null, 'Flint', null],
+  },
+  {
+    id: 'shears',
+    name: 'Shears',
+    category: 'Tools',
+    outputCount: 1,
+    description: 'Harvests Wool from sheep without harming them and collects leaves and vines.',
+    grid: [null, null, null, null, 'Iron Ingot', null, 'Iron Ingot', null, null],
   },
   {
     id: 'compass',
@@ -155,11 +231,15 @@ export const RECIPES: Recipe[] = [
     category: 'Tools',
     outputCount: 1,
     description: 'Points directly toward the world spawn point or a bound Lodestone.',
-    grid: [
-      null, 'Iron Ingot', null,
-      'Iron Ingot', 'Redstone', 'Iron Ingot',
-      null, 'Iron Ingot', null,
-    ],
+    grid: [null, 'Iron Ingot', null, 'Iron Ingot', 'Redstone', 'Iron Ingot', null, 'Iron Ingot', null],
+  },
+  {
+    id: 'clock',
+    name: 'Clock',
+    category: 'Tools',
+    outputCount: 1,
+    description: 'Displays the sun and moon position while underground or in caves.',
+    grid: [null, 'Gold Ingot', null, 'Gold Ingot', 'Redstone', 'Gold Ingot', null, 'Gold Ingot', null],
   },
   {
     id: 'golden-apple',
@@ -167,11 +247,15 @@ export const RECIPES: Recipe[] = [
     category: 'Survival',
     outputCount: 1,
     description: 'Grants Regeneration II and Absorption hearts. Used to cure Zombie Villagers.',
-    grid: [
-      'Gold Ingot', 'Gold Ingot', 'Gold Ingot',
-      'Gold Ingot', 'Apple', 'Gold Ingot',
-      'Gold Ingot', 'Gold Ingot', 'Gold Ingot',
-    ],
+    grid: ['Gold Ingot', 'Gold Ingot', 'Gold Ingot', 'Gold Ingot', 'Apple', 'Gold Ingot', 'Gold Ingot', 'Gold Ingot', 'Gold Ingot'],
+  },
+  {
+    id: 'enchanting-table',
+    name: 'Enchanting Table',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Spends experience levels and Lapis Lazuli to upgrade tools and armor.',
+    grid: [null, 'Book', null, 'Diamond', 'Obsidian', 'Diamond', 'Obsidian', 'Obsidian', 'Obsidian'],
   },
   {
     id: 'anvil',
@@ -179,11 +263,63 @@ export const RECIPES: Recipe[] = [
     category: 'Utility',
     outputCount: 1,
     description: 'Repairs damaged gear, renames items, and combines Enchanted Books.',
-    grid: [
-      'Iron Block', 'Iron Block', 'Iron Block',
-      null, 'Iron Ingot', null,
-      'Iron Ingot', 'Iron Ingot', 'Iron Ingot',
-    ],
+    grid: ['Iron Block', 'Iron Block', 'Iron Block', null, 'Iron Ingot', null, 'Iron Ingot', 'Iron Ingot', 'Iron Ingot'],
+  },
+  {
+    id: 'bookshelf',
+    name: 'Bookshelf',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Surround an Enchanting Table with 15 Bookshelves to unlock Level 30 enchants.',
+    grid: ['Planks', 'Planks', 'Planks', 'Book', 'Book', 'Book', 'Planks', 'Planks', 'Planks'],
+  },
+  {
+    id: 'ender-chest',
+    name: 'Ender Chest',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Provides personal cloud storage accessible from any Ender Chest in any dimension.',
+    grid: ['Obsidian', 'Obsidian', 'Obsidian', 'Obsidian', 'Eye of Ender', 'Obsidian', 'Obsidian', 'Obsidian', 'Obsidian'],
+  },
+  {
+    id: 'beacon',
+    name: 'Beacon',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Projects a sky beam and grants area buffs like Haste II and Speed II.',
+    grid: ['Glass', 'Glass', 'Glass', 'Glass', 'Nether Star', 'Glass', 'Obsidian', 'Obsidian', 'Obsidian'],
+  },
+  {
+    id: 'piston',
+    name: 'Piston',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Pushes up to 12 blocks in a single direction when powered by Redstone.',
+    grid: ['Planks', 'Planks', 'Planks', 'Cobblestone', 'Iron Ingot', 'Cobblestone', 'Cobblestone', 'Redstone', 'Cobblestone'],
+  },
+  {
+    id: 'sticky-piston',
+    name: 'Sticky Piston',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Pushes and pulls blocks when powered and unpowered.',
+    grid: [null, 'Slimeball', null, null, 'Piston', null, null, null, null],
+  },
+  {
+    id: 'hopper',
+    name: 'Hopper',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Collects dropped items above it and transfers them into adjacent containers.',
+    grid: ['Iron Ingot', null, 'Iron Ingot', 'Iron Ingot', 'Chest', 'Iron Ingot', null, 'Iron Ingot', null],
+  },
+  {
+    id: 'redstone-torch',
+    name: 'Redstone Torch',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Constant Redstone power source and signal inverter.',
+    grid: [null, 'Redstone', null, null, 'Stick', null, null, null, null],
   },
   {
     id: 'redstone-repeater',
@@ -191,11 +327,15 @@ export const RECIPES: Recipe[] = [
     category: 'Redstone',
     outputCount: 1,
     description: 'Refreshes Redstone signal strength back to 15 and adds 1 to 4 ticks of delay.',
-    grid: [
-      null, null, null,
-      'Redstone Torch', 'Redstone', 'Redstone Torch',
-      'Stone', 'Stone', 'Stone',
-    ],
+    grid: [null, null, null, 'Redstone Torch', 'Redstone', 'Redstone Torch', 'Stone', 'Stone', 'Stone'],
+  },
+  {
+    id: 'redstone-comparator',
+    name: 'Redstone Comparator',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Measures container fullness and compares or subtracts Redstone signals.',
+    grid: [null, 'Redstone Torch', null, 'Redstone Torch', 'Nether Quartz', 'Redstone Torch', 'Stone', 'Stone', 'Stone'],
   },
   {
     id: 'observer',
@@ -203,12 +343,79 @@ export const RECIPES: Recipe[] = [
     category: 'Redstone',
     outputCount: 1,
     description: 'Emits a brief Redstone pulse whenever the block in front of its face updates.',
-    grid: [
-      'Cobblestone', 'Cobblestone', 'Cobblestone',
-      'Redstone', 'Redstone', 'Nether Quartz',
-      'Cobblestone', 'Cobblestone', 'Cobblestone',
-    ],
+    grid: ['Cobblestone', 'Cobblestone', 'Cobblestone', 'Redstone', 'Redstone', 'Nether Quartz', 'Cobblestone', 'Cobblestone', 'Cobblestone'],
   },
+  {
+    id: 'dispenser',
+    name: 'Dispenser',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Fires arrows, places water/lava from buckets, and deploys TNT or bone meal.',
+    grid: ['Cobblestone', 'Cobblestone', 'Cobblestone', 'Cobblestone', 'Bow', 'Cobblestone', 'Cobblestone', 'Redstone', 'Cobblestone'],
+  },
+  {
+    id: 'dropper',
+    name: 'Dropper',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Ejects items as drops or pushes them directly into adjacent containers.',
+    grid: ['Cobblestone', 'Cobblestone', 'Cobblestone', 'Cobblestone', null, 'Cobblestone', 'Cobblestone', 'Redstone', 'Cobblestone'],
+  },
+  {
+    id: 'tnt',
+    name: 'TNT',
+    category: 'Redstone',
+    outputCount: 1,
+    description: 'Explosive block used for Ancient Debris mining and terrain clearing.',
+    grid: ['Gunpowder', 'Sand', 'Gunpowder', 'Sand', 'Gunpowder', 'Sand', 'Gunpowder', 'Sand', 'Gunpowder'],
+  },
+  {
+    id: 'rail',
+    name: 'Rail',
+    category: 'Utility',
+    outputCount: 16,
+    description: 'Standard minecart track for item transport and villager moving.',
+    grid: ['Iron Ingot', null, 'Iron Ingot', 'Iron Ingot', 'Stick', 'Iron Ingot', 'Iron Ingot', null, 'Iron Ingot'],
+  },
+  {
+    id: 'powered-rail',
+    name: 'Powered Rail',
+    category: 'Redstone',
+    outputCount: 6,
+    description: 'Boosts minecart speed when powered by Redstone.',
+    grid: ['Gold Ingot', null, 'Gold Ingot', 'Gold Ingot', 'Stick', 'Gold Ingot', 'Gold Ingot', 'Redstone', 'Gold Ingot'],
+  },
+  {
+    id: 'minecart',
+    name: 'Minecart',
+    category: 'Utility',
+    outputCount: 1,
+    description: 'Vehicle that rides on Rails to transport players, mobs, or chests.',
+    grid: [null, null, null, 'Iron Ingot', null, 'Iron Ingot', 'Iron Ingot', 'Iron Ingot', 'Iron Ingot'],
+  },
+  {
+    id: 'ladder',
+    name: 'Ladder',
+    category: 'Utility',
+    outputCount: 3,
+    description: 'Allows vertical climbing up walls and mine shafts.',
+    grid: ['Stick', null, 'Stick', 'Stick', 'Stick', 'Stick', 'Stick', null, 'Stick'],
+  },
+  {
+    id: 'firework-rocket',
+    name: 'Firework Rocket',
+    category: 'Survival',
+    outputCount: 3,
+    description: 'Propels Elytra flight mid-air without explosion damage.',
+    grid: [null, 'Paper', null, null, 'Gunpowder', null, null, null, null],
+  },
+];
+
+export const RECIPES: Recipe[] = [
+  ...CORE_RECIPES,
+  ...GENERATED_TOOLS,
+  ...GENERATED_ARMOR,
+  ...GENERATED_BLOCKS,
 ];
 
 export const TECHNIQUES: Technique[] = [
@@ -368,5 +575,4 @@ export const TECHNIQUES: Technique[] = [
       'Items feed automatically into the Composter and output finished Bone Meal straight into the bottom Chest.',
     ],
   },
-
 ];
