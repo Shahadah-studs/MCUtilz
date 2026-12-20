@@ -1,25 +1,26 @@
 import { useState } from 'react';
 import {
-  ClerkLoaded,
-  ClerkLoading,
-  SignedIn,
-  SignedOut,
-  SignInButton,
   UserButton,
   useAuth,
+  useClerk,
   useUser,
 } from '@clerk/clerk-react';
-
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
 export default function App() {
+  const { isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
-  const { isSignedIn } = useAuth();
+  const { openSignIn } = useClerk();
+
   const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [savedIds, setSavedIds] = useState<string[]>([]);
+
+  const handleSignIn = () => {
+    openSignIn();
+  };
 
   const toggleSave = (id: string) => {
     setSavedIds((prev: string[]) =>
@@ -75,54 +76,41 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-          <ClerkLoading>
-            <button className="primary-btn" disabled>
-              Loading Auth...
+          {isLoaded && isSignedIn ? (
+            <>
+              <button
+                className={activeTab === 'saved' ? 'active-tab' : ''}
+                onClick={() => switchTab('saved')}
+              >
+                Saved ({savedIds.length})
+              </button>
+              <UserButton />
+            </>
+          ) : (
+            <button className="primary-btn" onClick={handleSignIn}>
+              Sign In
             </button>
-          </ClerkLoading>
-
-         <ClerkLoaded>
-  {isSignedIn ? (
-    <>
-      <button
-        className={activeTab === 'saved' ? 'active-tab' : ''}
-        onClick={() => switchTab('saved')}
-      >
-        Saved ({savedIds.length})
-      </button>
-      <UserButton />
-    </>
-  ) : (
-    <SignInButton mode="modal">
-      <button className="primary-btn">Sign In</button>
-    </SignInButton>
-  )}
-</ClerkLoaded>
-
+          )}
         </nav>
       </header>
 
       <main className="main-content">
-        <ClerkLoaded>
-          <SignedOut>
-            <div className="auth-banner">
-              <div>
-                <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
-              </div>
-              <SignInButton mode="modal">
-                <button className="primary-btn">Log In / Register</button>
-              </SignInButton>
+        {isLoaded && isSignedIn ? (
+          <div className="auth-banner">
+            <div>
+              Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
             </div>
-          </SignedOut>
-
-          <SignedIn>
-            <div className="auth-banner">
-              <div>
-                Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
-              </div>
+          </div>
+        ) : (
+          <div className="auth-banner">
+            <div>
+              <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
             </div>
-          </SignedIn>
-        </ClerkLoaded>
+            <button className="primary-btn" onClick={handleSignIn}>
+              Log In / Register
+            </button>
+          </div>
+        )}
 
         <div className="toolbar">
           <input
@@ -216,11 +204,11 @@ export default function App() {
                       Materials: {uniqueMaterials.join(', ')}
                     </div>
 
-                    <SignedIn>
+                    {isLoaded && isSignedIn && (
                       <button onClick={() => toggleSave(recipe.id)}>
                         {savedIds.includes(recipe.id) ? 'Remove Bookmark' : 'Bookmark Recipe'}
                       </button>
-                    </SignedIn>
+                    )}
                   </article>
                 );
               })}
@@ -248,11 +236,11 @@ export default function App() {
                     ))}
                   </ol>
 
-                  <SignedIn>
+                  {isLoaded && isSignedIn && (
                     <button onClick={() => toggleSave(tech.id)}>
                       {savedIds.includes(tech.id) ? 'Remove Bookmark' : 'Bookmark Guide'}
                     </button>
-                  </SignedIn>
+                  )}
                 </article>
               ))}
             </div>
@@ -278,5 +266,4 @@ export default function App() {
       </footer>
     </div>
   );
-
 }
