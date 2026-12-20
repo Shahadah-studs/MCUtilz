@@ -11,7 +11,7 @@ import { ItemIcon } from './components/ItemIcon';
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
-  const { openSignIn } = useClerk();
+ const clerk = useClerk();
 
   const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -19,7 +19,11 @@ export default function App() {
   const [savedIds, setSavedIds] = useState<string[]>([]);
 
   const handleSignIn = () => {
-    openSignIn();
+    if (clerk.loaded) {
+      clerk.openSignIn();
+    } else {
+      window.location.href = 'https://mcutilz.localplayer.dev';
+    }
   };
 
   const toggleSave = (id: string) => {
@@ -76,7 +80,7 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-          {isLoaded && isSignedIn ? (
+                  {isLoaded && isSignedIn ? (
             <>
               <button
                 className={activeTab === 'saved' ? 'active-tab' : ''}
@@ -88,9 +92,10 @@ export default function App() {
             </>
           ) : (
             <button className="primary-btn" onClick={handleSignIn}>
-              Sign In
+              {isLoaded ? 'Sign In' : 'Loading...'}
             </button>
           )}
+
         </nav>
       </header>
 
