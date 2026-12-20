@@ -7,6 +7,7 @@ import {
 } from '@clerk/react';
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
+import { CraftingBench } from './components/CraftingBench';
 
 type BiomeTheme = 'overworld' | 'nether' | 'end';
 
@@ -15,7 +16,7 @@ export default function App() {
   const { user } = useUser();
   const clerk = useClerk();
 
-  const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'portal' | 'saved'>('recipes');
+ const [activeTab, setActiveTab] = useState<'recipes' | 'bench' | 'guides' | 'portal' | 'saved'>('recipes');
   const [biomeTheme, setBiomeTheme] = useState<BiomeTheme>('overworld');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
@@ -115,11 +116,12 @@ export default function App() {
     return matchesSearch && matchesCategory && matchesSaved;
   });
 
-  const switchTab = (tab: 'recipes' | 'guides' | 'portal' | 'saved') => {
-    setActiveTab(tab);
-    setCategoryFilter('All');
-    setSearchQuery('');
-  };
+ const switchTab = (tab: 'recipes' | 'bench' | 'guides' | 'portal' | 'saved') => {
+  setActiveTab(tab);
+  setCategoryFilter('All');
+  setSearchQuery('');
+};
+
 
   return (
     <div className="app-wrapper">
@@ -148,6 +150,12 @@ export default function App() {
           >
             Portal Linker
           </button>
+<button
+  className={activeTab === 'bench' ? 'active-tab' : ''}
+  onClick={() => switchTab('bench')}
+>
+  Craft Bench
+</button>
 
           {isLoaded && isSignedIn ? (
             <>
@@ -194,6 +202,8 @@ export default function App() {
       </div>
 
       <main className="main-content">
+       {activeTab === 'bench' && <CraftingBench />}
+
         {isLoaded && isSignedIn ? (
           <div className="auth-banner">
             <div>
