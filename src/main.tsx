@@ -4,7 +4,7 @@ import { ClerkProvider } from '@clerk/clerk-react';
 import App from './App';
 import './styles.css';
 
-const PUBLISHABLE_KEY = 'pk_test_ZW5qb3llZC1vYXJmaXNoLTE3NTUuY2xlcmsuYWNjb3VudHMuZGV2JA';
+const PUBLISHABLE_KEY = 'pk_live_Y2xlcmsubWN1dGlsei5sb2NhbHBsYXllci5kZXYk';
 
 if (!PUBLISHABLE_KEY) {
   throw new Error('Missing Clerk Publishable Key');
