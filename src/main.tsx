@@ -6,13 +6,14 @@ import './styles.css';
 
 const PUBLISHABLE_KEY = 'pk_live_Y2xlcmsubWN1dGlsei5sb2NhbHBsYXllci5kZXYk';
 
-if (!PUBLISHABLE_KEY) {
-  throw new Error('Missing Clerk Publishable Key');
-}
-
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/MCUtilz/">
+    <ClerkProvider
+      publishableKey={PUBLISHABLE_KEY}
+      domain="YOUR_CUSTOM_DOMAIN.COM"
+      isSatellite={false}
+      afterSignOutUrl="/"
+    >
       <App />
     </ClerkProvider>
   </React.StrictMode>
