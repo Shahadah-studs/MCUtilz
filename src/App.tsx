@@ -136,7 +136,7 @@ export default function App() {
           <div className="auth-banner">
             <div>
               Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>.{' '}
-              {isSyncing ? 'Syncing bookmarks to cloud...' : 'Your cloud bookmarks are active.'}
+              {isSyncing ? 'Syncing bookmarks to cloud...' : 'MineUtilz is ready for you.'}
             </div>
           </div>
         ) : (
