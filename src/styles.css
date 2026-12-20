@@ -1,16 +1,58 @@
-:root {
-  --grass-top: #5d9b37;
-  --grass-highlight: #76ba47;
-  --grass-shadow: #447526;
-  --dirt-bg: #593d29;
-  --dirt-dark: #3f2a1c;
-  --stone-bg: #262626;
+:root,
+[data-theme='overworld'] {
+  --top-trim: #5d9b37;
+  --top-highlight: #76ba47;
+  --top-shadow: #447526;
+  --header-bg: #593d29;
+  --header-dark: #3f2a1c;
+  --page-bg: #1a1817;
+  --page-tile: #211e1d;
   --panel-bg: #c6c6c6;
   --panel-text: #1e1e1e;
   --panel-subtext: #4a4a4a;
   --slot-bg: #8b8b8b;
   --slot-dark: #373737;
   --slot-light: #ffffff;
+  --glowstone-dark: #6b4b16;
+  --glowstone-mid: #b88428;
+  --glowstone-bright: #ffd966;
+  --glowstone-core: #fff2b2;
+}
+
+[data-theme='nether'] {
+  --top-trim: #a82828;
+  --top-highlight: #d94141;
+  --top-shadow: #6e1717;
+  --header-bg: #4a1c1c;
+  --header-dark: #2b0f0f;
+  --page-bg: #1f1111;
+  --page-tile: #291616;
+  --panel-bg: #cfc2c2;
+  --panel-text: #1e1414;
+  --panel-subtext: #4f3838;
+  --slot-bg: #8f7b7b;
+  --slot-dark: #3d2c2c;
+  --slot-light: #fff0f0;
+  --glowstone-dark: #6b4b16;
+  --glowstone-mid: #b88428;
+  --glowstone-bright: #ffd966;
+  --glowstone-core: #fff2b2;
+}
+
+[data-theme='end'] {
+  --top-trim: #9b59b6;
+  --top-highlight: #be7bdb;
+  --top-shadow: #6c3483;
+  --header-bg: #23192d;
+  --header-dark: #140e1a;
+  --page-bg: #120d17;
+  --page-tile: #191221;
+  --panel-bg: #d9d5c5;
+  --panel-text: #1c1a24;
+  --panel-subtext: #484359;
+  --slot-bg: #8e8999;
+  --slot-dark: #383342;
+  --slot-light: #fcfaff;
   --glowstone-dark: #6b4b16;
   --glowstone-mid: #b88428;
   --glowstone-bright: #ffd966;
@@ -26,17 +68,18 @@
 
 body {
   font-family: 'Courier New', Courier, monospace;
-  background-color: #1a1817;
+  background-color: var(--page-bg);
   background-image:
-    linear-gradient(45deg, #211e1d 25%, transparent 25%),
-    linear-gradient(-45deg, #211e1d 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #211e1d 75%),
-    linear-gradient(-45deg, transparent 75%, #211e1d 75%);
+    linear-gradient(45deg, var(--page-tile) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--page-tile) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--page-tile) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--page-tile) 75%);
   background-size: 32px 32px;
   background-position: 0 0, 0 16px, 16px -16px, -16px 0;
   color: #f5f5f5;
   line-height: 1.5;
   overflow-x: hidden;
+  transition: background-color 0.2s ease;
 }
 
 .app-wrapper {
@@ -45,17 +88,21 @@ body {
   flex-direction: column;
 }
 
-/* Grass Block Navbar */
+/* Sticky Biome Top Navbar */
 .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background-color: var(--dirt-bg);
-  border-top: 10px solid var(--grass-top);
-  box-shadow: inset 0 4px 0 var(--grass-shadow), 0 6px 0 var(--dirt-dark);
+  padding: 0.9rem 2rem;
+  background-color: var(--header-bg);
+  border-top: 10px solid var(--top-trim);
+  box-shadow: inset 0 4px 0 var(--top-shadow), 0 6px 0 var(--header-dark);
   flex-wrap: wrap;
   gap: 1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .brand {
@@ -77,7 +124,7 @@ body {
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.25rem 0.6rem;
-  background-color: var(--grass-shadow);
+  background-color: var(--top-shadow);
   border: 2px solid #1e1e1e;
   color: #ffffff;
   text-transform: uppercase;
@@ -88,6 +135,35 @@ body {
   align-items: center;
   gap: 0.65rem;
   flex-wrap: wrap;
+}
+
+/* Biome Theme Switcher Strip */
+.biome-bar {
+  background-color: #141414;
+  border-bottom: 3px solid #373737;
+  padding: 0.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.biome-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #b0b0b0;
+  text-transform: uppercase;
+}
+
+.biome-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.biome-buttons button {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.75rem;
 }
 
 /* Pixelated Glowstone Frame for User Icon */
@@ -120,7 +196,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* Force Clerk's internal UserButton avatar to match boxy Minecraft style */
 .glowstone-frame .cl-userButtonTrigger,
 .glowstone-frame .cl-avatarBox {
   border-radius: 0 !important;
@@ -153,15 +228,15 @@ button:active {
 
 button.active-tab,
 button.primary-btn {
-  background-color: var(--grass-top);
+  background-color: var(--top-trim);
   color: #ffffff;
-  text-shadow: 2px 2px 0 #244012;
-  box-shadow: inset 3px 3px 0 var(--grass-highlight), inset -3px -3px 0 var(--grass-shadow);
+  text-shadow: 2px 2px 0 #1e1e1e;
+  box-shadow: inset 3px 3px 0 var(--top-highlight), inset -3px -3px 0 var(--top-shadow);
 }
 
 button.active-tab:hover,
 button.primary-btn:hover {
-  background-color: #68ad3e;
+  background-color: var(--top-highlight);
 }
 
 .main-content {
@@ -209,7 +284,7 @@ button.primary-btn:hover {
 .search-input:focus,
 .filter-select:focus {
   outline: none;
-  border-color: var(--grass-highlight);
+  border-color: var(--top-highlight);
 }
 
 .search-input {
@@ -270,7 +345,89 @@ button.primary-btn:hover {
   font-weight: 600;
 }
 
-/* Crafting Bench Layout (3x3 Grid -> Arrow -> Output Slot) */
+/* Nether Portal Coordinate Linker Styles */
+.portal-section {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.portal-mode-switch {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.portal-mode-switch button {
+  flex: 1;
+  min-width: 220px;
+}
+
+.coord-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.coord-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.coord-field .search-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.portal-result-box {
+  background-color: #141414;
+  color: #ffffff;
+  border: 3px solid var(--top-trim);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.portal-result-header {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--top-highlight);
+  font-weight: 700;
+}
+
+.portal-coords-display {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 1.35rem;
+  padding: 0.5rem 0;
+  background-color: #1f1f1f;
+  border: 2px solid #373737;
+}
+
+.command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: #0d0d0d;
+  border: 2px solid #373737;
+  padding: 0.5rem 0.75rem;
+  flex-wrap: wrap;
+}
+
+.command-bar code {
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #ffd966;
+  word-break: break-all;
+}
+
+/* Crafting Bench Layout */
 .crafting-station {
   display: flex;
   align-items: center;
@@ -376,13 +533,13 @@ button.primary-btn:hover {
 }
 
 .footer strong {
-  color: var(--grass-highlight);
+  color: var(--top-highlight);
 }
 
 /* Tablet & Mobile Responsiveness */
 @media (max-width: 768px) {
   .navbar {
-    padding: 0.9rem 1rem;
+    padding: 0.8rem 1rem;
     flex-direction: column;
     align-items: flex-start;
   }
@@ -394,9 +551,14 @@ button.primary-btn:hover {
 
   .nav-controls button {
     flex: 1;
-    padding: 0.5rem 0.6rem;
-    font-size: 0.8rem;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.76rem;
     text-align: center;
+  }
+
+  .biome-bar {
+    padding: 0.5rem 1rem;
+    justify-content: space-between;
   }
 
   .main-content {
@@ -411,6 +573,10 @@ button.primary-btn:hover {
   .filter-select {
     width: 100%;
     min-width: 0;
+  }
+
+  .coord-inputs-grid {
+    grid-template-columns: 1fr;
   }
 
   .grid-layout {
@@ -459,10 +625,4 @@ button.primary-btn:hover {
   .craft-arrow {
     font-size: 1.1rem;
   }
-}
-
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
 }
