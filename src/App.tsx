@@ -4,14 +4,14 @@ import {
   useAuth,
   useClerk,
   useUser,
-} from '@clerk/clerk-react';
+} from '@clerk/react';
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
 export default function App() {
   const { isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
- const clerk = useClerk();
+  const clerk = useClerk();
 
   const [activeTab, setActiveTab] = useState<'recipes' | 'guides' | 'saved'>('recipes');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -22,7 +22,7 @@ export default function App() {
     if (clerk.loaded) {
       clerk.openSignIn();
     } else {
-      window.location.href = 'https://mcutilz.localplayer.dev';
+      window.location.href = 'https://localplayer.dev';
     }
   };
 
@@ -80,7 +80,7 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-                  {isLoaded && isSignedIn ? (
+          {isLoaded && isSignedIn ? (
             <>
               <button
                 className={activeTab === 'saved' ? 'active-tab' : ''}
@@ -95,7 +95,6 @@ export default function App() {
               {isLoaded ? 'Sign In' : 'Loading...'}
             </button>
           )}
-
         </nav>
       </header>
 
