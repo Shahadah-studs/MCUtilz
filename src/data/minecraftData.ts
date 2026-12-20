@@ -89,61 +89,6 @@ export const RECIPES: Recipe[] = [
       null, 'Iron Ingot', null,
     ],
   },
-];
-
-export const TECHNIQUES: Technique[] = [
-  {
-    id: 'water-bucket-clutch',
-    title: 'Water Bucket Clutch (MLG)',
-    difficulty: 'Intermediate',
-    category: 'Movement',
-    summary: 'Negate 100% of fall damage from any height by placing water right before impact.',
-    steps: [
-      'Equip a full Water Bucket in your hotbar before climbing high terrain.',
-      'Look straight down while falling toward a solid block.',
-      'Right-click (use item) a split second before touching the ground to place water.',
-      'Immediately right-click again after landing to scoop the water back up.',
-    ],
-  },
-  {
-    id: 'branch-mining-y11',
-    title: 'Optimal Diamond & Ancient Debris Mining',
-    difficulty: 'Beginner',
-    category: 'Mining',
-    summary: 'Maximize rare ore exposure per block broken using strict Y-level coordinates.',
-    steps: [
-      'Press F3 (Java) or enable coordinates (Bedrock) to check your Y-level.',
-      'For Diamonds: Dig down to Y = -58 and carve a 1x2 main tunnel.',
-      'Dig 1x2 side branches every 3 blocks to expose every hidden ore vein without wasted effort.',
-      'For Ancient Debris: Go to Y = 15 in the Nether and use beds or TNT to clear large pockets.',
-    ],
-  },
-  {
-    id: 'crit-chaining',
-    title: 'Sprint-Reset Critical Hit Combos',
-    difficulty: 'Advanced',
-    category: 'Combat',
-    summary: 'Deal 150% melee damage while knocking enemies back out of their attack range.',
-    steps: [
-      'Sprint toward your target and jump just before entering melee range.',
-      'Wait until you begin falling downward from the peak of your jump.',
-      'Strike the target while falling to trigger critical hit particles.',
-      'Briefly release and re-press your forward key (W-tap) after each hit to reset knockback.',
-    ],
-  },
-  {
-    id: 'villager-trading-hall',
-    title: 'Zombification Discount Loop',
-    difficulty: 'Advanced',
-    category: 'Farming',
-    summary: 'Lower villager trade prices down to 1 Emerald for Mending books and diamond gear.',
-    steps: [
-      'Switch game difficulty to Hard so villagers convert to Zombie Villagers 100% of the time.',
-      'Lock in a villager trade first so their profession and inventory cannot change.',
-      'Allow a zombie to infect the villager, then throw a Splash Potion of Weakness at them.',
-      'Feed the Zombie Villager a Golden Apple and wait 3 to 5 minutes until cured.',
-    ],
-  },
   {
     id: 'torch',
     name: 'Torch',
@@ -264,5 +209,59 @@ export const TECHNIQUES: Technique[] = [
       'Cobblestone', 'Cobblestone', 'Cobblestone',
     ],
   },
+];
 
+export const TECHNIQUES: Technique[] = [
+  {
+    id: 'water-bucket-clutch',
+    title: 'Water Bucket Clutch (MLG)',
+    difficulty: 'Intermediate',
+    category: 'Movement',
+    summary: 'Negate 100% of fall damage from any height by placing water right before impact.',
+    steps: [
+      'Equip a full Water Bucket in your hotbar before climbing high terrain.',
+      'Look straight down while falling toward a solid block.',
+      'Right-click (use item) a split second before touching the ground to place water.',
+      'Immediately right-click again after landing to scoop the water back up.',
+    ],
+  },
+  {
+    id: 'branch-mining-y11',
+    title: 'Optimal Diamond & Ancient Debris Mining',
+    difficulty: 'Beginner',
+    category: 'Mining',
+    summary: 'Maximize rare ore exposure per block broken using strict Y-level coordinates.',
+    steps: [
+      'Press F3 (Java) or enable coordinates (Bedrock) to check your Y-level.',
+      'For Diamonds: Dig down to Y = -58 and carve a 1x2 main tunnel.',
+      'Dig 1x2 side branches every 3 blocks to expose every hidden ore vein without wasted effort.',
+      'For Ancient Debris: Go to Y = 15 in the Nether and use beds or TNT to clear large pockets.',
+    ],
+  },
+  {
+    id: 'crit-chaining',
+    title: 'Sprint-Reset Critical Hit Combos',
+    difficulty: 'Advanced',
+    category: 'Combat',
+    summary: 'Deal 150% melee damage while knocking enemies back out of their attack range.',
+    steps: [
+      'Sprint toward your target and jump just before entering melee range.',
+      'Wait until you begin falling downward from the peak of your jump.',
+      'Strike the target while falling to trigger critical hit particles.',
+      'Briefly release and re-press your forward key (W-tap) after each hit to reset knockback.',
+    ],
+  },
+  {
+    id: 'villager-trading-hall',
+    title: 'Zombification Discount Loop',
+    difficulty: 'Advanced',
+    category: 'Farming',
+    summary: 'Lower villager trade prices down to 1 Emerald for Mending books and diamond gear.',
+    steps: [
+      'Switch game difficulty to Hard so villagers convert to Zombie Villagers 100% of the time.',
+      'Lock in a villager trade first so their profession and inventory cannot change.',
+      'Allow a zombie to infect the villager, then throw a Splash Potion of Weakness at them.',
+      'Feed the Zombie Villager a Golden Apple and wait 3 to 5 minutes until cured.',
+    ],
+  },
 ];
