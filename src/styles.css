@@ -626,3 +626,90 @@ button.primary-btn:hover {
     font-size: 1.1rem;
   }
 }
+/* Interactive Crafting Bench Tab */
+.bench-wrapper {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.bench-workspace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.bench-slot-btn,
+.bench-output-btn {
+  padding: 0;
+  border: none;
+  background-color: var(--slot-bg);
+  box-shadow: inset 3px 3px 0 var(--slot-dark), inset -3px -3px 0 var(--slot-light);
+}
+
+.bench-output-btn.ready-to-craft {
+  background-color: #76ba47;
+  box-shadow: inset 3px 3px 0 #a8eb75, inset -3px -3px 0 #3d6e1d, 0 0 12px rgba(118, 186, 71, 0.7);
+}
+
+.bench-output-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.bench-status {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+}
+
+.bench-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.palette-box,
+.crafted-bag {
+  background-color: #b5b5b5;
+  border: 2px solid #707070;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.palette-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.palette-search {
+  max-width: 220px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.palette-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.palette-item {
+  padding: 0;
+  border: none;
+}
+
+.palette-item.selected-mat {
+  outline: 3px solid var(--top-highlight);
+  z-index: 5;
+  background-color: #a8a8a8;
+}
