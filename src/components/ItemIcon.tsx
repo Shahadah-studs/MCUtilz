@@ -53,12 +53,12 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Cobblestone':
         return (
           <>
-            <rect x="1" y="1" width="14" height="14" fill="#7A7A7A" />
-            <rect x="2" y="2" width="5" height="4" fill="#9E9E9E" />
-            <rect x="8" y="2" width="6" height="5" fill="#636363" />
-            <rect x="2" y="7" width="6" height="4" fill="#595959" />
-            <rect x="9" y="8" width="5" height="6" fill="#969696" />
-            <rect x="2" y="12" width="6" height="2" fill="#8C8C8C" />
+            <rect x="1" y="1" width="14" height="14" fill="#545454" />
+            <rect x="2" y="2" width="5" height="4" fill="#B5B5B5" />
+            <rect x="8" y="2" width="6" height="5" fill="#474747" />
+            <rect x="2" y="7" width="6" height="4" fill="#3D3D3D" />
+            <rect x="9" y="8" width="5" height="6" fill="#BDBDBD" />
+            <rect x="2" y="12" width="6" height="2" fill="#A6A6A6" />
           </>
         );
       case 'Redstone':
@@ -117,17 +117,17 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
         return (
           <>
             <rect x="3" y="2" width="10" height="9" fill="#B88746" />
-            <rect x="4" y="11" width="8" height="2" fill="#9E9E9E" />
-            <rect x="6" y="13" width="4" height="2" fill="#9E9E9E" />
-            <rect x="3" y="2" width="10" height="1" fill="#D8D8D8" />
-            <rect x="7" y="4" width="2" height="6" fill="#7A7A7A" />
+            <rect x="4" y="11" width="8" height="2" fill="#D8D8D8" />
+            <rect x="6" y="13" width="4" height="2" fill="#D8D8D8" />
+            <rect x="3" y="2" width="10" height="1" fill="#FFFFFF" />
+            <rect x="7" y="4" width="2" height="6" fill="#545454" />
           </>
         );
       case 'Piston':
         return (
           <>
             <rect x="1" y="1" width="14" height="4" fill="#B88746" />
-            <rect x="1" y="5" width="14" height="10" fill="#7A7A7A" />
+            <rect x="1" y="5" width="14" height="10" fill="#595959" />
             <rect x="5" y="7" width="6" height="5" fill="#D90000" />
           </>
         );
@@ -136,7 +136,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
           <>
             <rect x="1" y="1" width="14" height="2" fill="#76BA47" />
             <rect x="1" y="3" width="14" height="2" fill="#B88746" />
-            <rect x="1" y="5" width="14" height="10" fill="#7A7A7A" />
+            <rect x="1" y="5" width="14" height="10" fill="#595959" />
             <rect x="5" y="7" width="6" height="5" fill="#D90000" />
           </>
         );
@@ -153,10 +153,10 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Hopper':
         return (
           <>
-            <rect x="2" y="2" width="12" height="4" fill="#636363" />
-            <rect x="4" y="6" width="8" height="4" fill="#4F4F4F" />
-            <rect x="6" y="10" width="4" height="4" fill="#3B3B3B" />
-            <rect x="4" y="3" width="8" height="2" fill="#262626" />
+            <rect x="2" y="2" width="12" height="4" fill="#4A4A4A" />
+            <rect x="4" y="6" width="8" height="4" fill="#3B3B3B" />
+            <rect x="6" y="10" width="4" height="4" fill="#2B2B2B" />
+            <rect x="4" y="3" width="8" height="2" fill="#1A1A1A" />
           </>
         );
       case 'Coal':
@@ -180,9 +180,9 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Furnace':
         return (
           <>
-            <rect x="1" y="1" width="14" height="14" fill="#7A7A7A" />
-            <rect x="3" y="3" width="10" height="3" fill="#3B3B3B" />
-            <rect x="4" y="8" width="8" height="6" fill="#262626" />
+            <rect x="1" y="1" width="14" height="14" fill="#595959" />
+            <rect x="3" y="3" width="10" height="3" fill="#2B2B2B" />
+            <rect x="4" y="8" width="8" height="6" fill="#1F1F1F" />
             <rect x="5" y="10" width="6" height="3" fill="#FF6600" />
           </>
         );
@@ -228,7 +228,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Arrow':
         return (
           <>
-            <rect x="11" y="2" width="3" height="3" fill="#8C8C8C" />
+            <rect x="11" y="2" width="3" height="3" fill="#D8D8D8" />
             <rect x="9" y="5" width="2" height="2" fill="#8C622B" />
             <rect x="7" y="7" width="2" height="2" fill="#8C622B" />
             <rect x="5" y="9" width="2" height="2" fill="#8C622B" />
@@ -238,17 +238,17 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Bucket':
         return (
           <>
-            <rect x="3" y="4" width="10" height="2" fill="#D8D8D8" />
-            <rect x="4" y="6" width="8" height="6" fill="#B0B0B0" />
-            <rect x="5" y="12" width="6" height="2" fill="#8C8C8C" />
-            <rect x="5" y="5" width="6" height="2" fill="#6E6E6E" />
+            <rect x="3" y="4" width="10" height="2" fill="#FFFFFF" />
+            <rect x="4" y="6" width="8" height="6" fill="#D8D8D8" />
+            <rect x="5" y="12" width="6" height="2" fill="#B0B0B0" />
+            <rect x="5" y="5" width="6" height="2" fill="#4A4A4A" />
           </>
         );
       case 'Compass':
         return (
           <>
-            <rect x="4" y="2" width="8" height="12" fill="#9E9E9E" />
-            <rect x="2" y="4" width="12" height="8" fill="#9E9E9E" />
+            <rect x="4" y="2" width="8" height="12" fill="#D8D8D8" />
+            <rect x="2" y="4" width="12" height="8" fill="#D8D8D8" />
             <rect x="4" y="4" width="8" height="8" fill="#262626" />
             <rect x="7" y="4" width="2" height="4" fill="#FF3333" />
             <rect x="7" y="8" width="2" height="4" fill="#FFFFFF" />
@@ -293,18 +293,18 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Anvil':
         return (
           <>
-            <rect x="2" y="3" width="12" height="3" fill="#4F4F4F" />
-            <rect x="6" y="6" width="4" height="4" fill="#3B3B3B" />
-            <rect x="3" y="10" width="10" height="4" fill="#4F4F4F" />
+            <rect x="2" y="3" width="12" height="3" fill="#3B3B3B" />
+            <rect x="6" y="6" width="4" height="4" fill="#292929" />
+            <rect x="3" y="10" width="10" height="4" fill="#3B3B3B" />
           </>
         );
       case 'Stone':
         return (
           <>
-            <rect x="1" y="1" width="14" height="14" fill="#8C8C8C" />
-            <rect x="3" y="3" width="6" height="2" fill="#9E9E9E" />
-            <rect x="7" y="8" width="6" height="2" fill="#757575" />
-            <rect x="2" y="11" width="5" height="2" fill="#757575" />
+            <rect x="1" y="1" width="14" height="14" fill="#595959" />
+            <rect x="3" y="3" width="6" height="2" fill="#B5B5B5" />
+            <rect x="7" y="8" width="6" height="2" fill="#3D3D3D" />
+            <rect x="2" y="11" width="5" height="2" fill="#3D3D3D" />
           </>
         );
       case 'Redstone Torch':
@@ -318,7 +318,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Redstone Repeater':
         return (
           <>
-            <rect x="1" y="10" width="14" height="4" fill="#8C8C8C" />
+            <rect x="1" y="10" width="14" height="4" fill="#595959" />
             <rect x="3" y="6" width="2" height="4" fill="#FF2A2A" />
             <rect x="11" y="6" width="2" height="4" fill="#FF2A2A" />
             <rect x="5" y="9" width="6" height="1" fill="#D90000" />
@@ -327,7 +327,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Redstone Comparator':
         return (
           <>
-            <rect x="1" y="10" width="14" height="4" fill="#8C8C8C" />
+            <rect x="1" y="10" width="14" height="4" fill="#595959" />
             <rect x="7" y="4" width="2" height="4" fill="#FF2A2A" />
             <rect x="3" y="7" width="2" height="3" fill="#FF2A2A" />
             <rect x="11" y="7" width="2" height="3" fill="#FF2A2A" />
@@ -346,10 +346,10 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
       case 'Dropper':
         return (
           <>
-            <rect x="1" y="1" width="14" height="14" fill="#636363" />
-            <rect x="3" y="4" width="3" height="3" fill="#1C1C1C" />
-            <rect x="10" y="4" width="3" height="3" fill="#1C1C1C" />
-            <rect x="4" y="9" width="8" height="3" fill="#262626" />
+            <rect x="1" y="1" width="14" height="14" fill="#4D4D4D" />
+            <rect x="3" y="4" width="3" height="3" fill="#171717" />
+            <rect x="10" y="4" width="3" height="3" fill="#171717" />
+            <rect x="4" y="9" width="8" height="3" fill="#1F1F1F" />
             <rect x="7" y="10" width="2" height="2" fill="#FF2A2A" />
           </>
         );
@@ -370,12 +370,14 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
           </>
         );
       default: {
-        const color = name.includes('Diamond')
+        const color = name.includes('Redstone')
+          ? '#D90000'
+          : name.includes('Diamond')
           ? '#4AEDD9'
           : name.includes('Gold')
           ? '#F2C12E'
           : name.includes('Iron')
-          ? '#D8D8D8'
+          ? '#E6E6E6'
           : name.includes('Emerald')
           ? '#3BA55C'
           : name.includes('Lapis')
@@ -383,7 +385,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
           : name.includes('Leather')
           ? '#9E5B34'
           : name.includes('Stone')
-          ? '#8C8C8C'
+          ? '#4D4D4D'
           : name.includes('Slime')
           ? '#76BA47'
           : name.includes('Ender')
@@ -395,7 +397,7 @@ export function ItemIcon({ name, size = 34 }: ItemIconProps) {
           : name.includes('Paper')
           ? '#F5F5F5'
           : name.includes('Gunpowder')
-          ? '#595959'
+          ? '#3B3B3B'
           : name.includes('Sand')
           ? '#E3D59E'
           : '#B88746';
