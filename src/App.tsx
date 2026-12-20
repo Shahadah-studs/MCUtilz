@@ -7,6 +7,7 @@ import {
   useUser,
 } from '@clerk/clerk-react';
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
+import { ItemIcon } from './components/ItemIcon';
 
 export default function App() {
   const { user } = useUser();
@@ -91,10 +92,10 @@ export default function App() {
         <SignedOut>
           <div className="auth-banner">
             <div>
-              <strong>Sign in with Clerk</strong> to bookmark your favorite crafting recipes and survival techniques.
+              <strong>Sign in</strong> to bookmark your favorite crafting recipes and survival techniques.
             </div>
             <SignInButton mode="modal">
-              <button className="primary-btn">Create Account / Log In</button>
+              <button className="primary-btn">Log In / Register</button>
             </SignInButton>
           </div>
         </SignedOut>
@@ -102,7 +103,7 @@ export default function App() {
         <SignedIn>
           <div className="auth-banner">
             <div>
-              Welcome back, <strong>{user?.firstName || user?.username || 'Crafter'}</strong>. Your session is active.
+              Welcome back, <strong>{user?.firstName || user?.username || 'Player'}</strong>. Your session is active.
             </div>
           </div>
         </SignedIn>
@@ -153,36 +154,60 @@ export default function App() {
               <h2 style={{ marginBottom: '1rem' }}>Saved Recipes</h2>
             )}
             <div className="grid-layout">
-              {filteredRecipes.map((recipe) => (
-                <article key={recipe.id} className="card">
-                  <div className="card-header">
-                    <h3>{recipe.name}</h3>
-                    <span className="tag">{recipe.category}</span>
-                  </div>
-                  <p className="card-desc">{recipe.description}</p>
+              {filteredRecipes.map((recipe) => {
+                const uniqueMaterials = Array.from(
+                  new Set(recipe.grid.filter((item): item is string => item !== null))
+                );
 
-                  <div className="crafting-grid" aria-label="3x3 Crafting Grid">
-                    {recipe.grid.map((slot, index) => (
-                      <div
-                        key={index}
-                        className={`crafting-slot ${slot ? '' : 'empty'}`}
-                      >
-                        {slot || ''}
+                return (
+                  <article key={recipe.id} className="card">
+                    <div className="card-header">
+                      <h3>{recipe.name}</h3>
+                      <span className="tag">{recipe.category}</span>
+                    </div>
+                    <p className="card-desc">{recipe.description}</p>
+
+                    <div className="crafting-station">
+                      <div className="crafting-grid" aria-label="3x3 Crafting Grid">
+                        {recipe.grid.map((slot, index) => (
+                          <div key={index} className="crafting-slot">
+                            {slot && (
+                              <>
+                                <ItemIcon name={slot} size={32} />
+                                <span className="slot-tooltip">{slot}</span>
+                              </>
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
 
-                  <div className="output-bar">
-                    Yields: <strong>{recipe.outputCount}x {recipe.name}</strong>
-                  </div>
+                      <div className="craft-arrow" aria-hidden="true">
+                        =&gt;
+                      </div>
 
-                  <SignedIn>
-                    <button onClick={() => toggleSave(recipe.id)}>
-                      {savedIds.includes(recipe.id) ? 'Remove Bookmark' : 'Bookmark Recipe'}
-                    </button>
-                  </SignedIn>
-                </article>
-              ))}
+                      <div className="output-slot">
+                        <ItemIcon name={recipe.name} size={40} />
+                        {recipe.outputCount > 1 && (
+                          <span className="output-count">{recipe.outputCount}</span>
+                        )}
+                        <span className="slot-tooltip">
+                          {recipe.outputCount}x {recipe.name}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="ingredients-summary">
+                      Materials: {uniqueMaterials.join(', ')}
+                    </div>
+
+                    <SignedIn>
+                      <button onClick={() => toggleSave(recipe.id)}>
+                        {savedIds.includes(recipe.id) ? 'Remove Bookmark' : 'Bookmark Recipe'}
+                      </button>
+                    </SignedIn>
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}
