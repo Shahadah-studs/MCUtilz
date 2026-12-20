@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ClerkProvider
       publishableKey={PUBLISHABLE_KEY}
-      domain="YOUR_CUSTOM_DOMAIN.COM"
+      domain="mcutilz.localplayer.dev"
       isSatellite={false}
       afterSignOutUrl="/"
     >
