@@ -11,8 +11,10 @@
   --slot-bg: #8b8b8b;
   --slot-dark: #373737;
   --slot-light: #ffffff;
-  --emerald: #3ba55c;
-  --emerald-dark: #256e3b;
+  --glowstone-dark: #6b4b16;
+  --glowstone-mid: #b88428;
+  --glowstone-bright: #ffd966;
+  --glowstone-core: #fff2b2;
 }
 
 * {
@@ -34,6 +36,7 @@ body {
   background-position: 0 0, 0 16px, 16px -16px, -16px 0;
   color: #f5f5f5;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 .app-wrapper {
@@ -59,6 +62,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .brand h1 {
@@ -86,22 +90,61 @@ body {
   flex-wrap: wrap;
 }
 
+/* Pixelated Glowstone Frame for User Icon */
+.glowstone-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  background-color: var(--glowstone-mid);
+  background-image:
+    linear-gradient(90deg, var(--glowstone-bright) 2px, transparent 2px),
+    linear-gradient(var(--glowstone-core) 2px, transparent 2px),
+    radial-gradient(var(--glowstone-dark) 2px, transparent 2px);
+  background-size: 8px 8px, 10px 10px, 6px 6px;
+  background-position: 0 0, 3px 4px, 2px 2px;
+  border: 2px solid #2b1d07;
+  box-shadow:
+    inset 2px 2px 0 var(--glowstone-core),
+    inset -2px -2px 0 var(--glowstone-dark),
+    0 0 12px rgba(255, 217, 102, 0.55);
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.glowstone-frame:hover {
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 var(--glowstone-dark),
+    0 0 18px rgba(255, 235, 140, 0.9);
+  transform: translateY(-1px);
+}
+
+/* Force Clerk's internal UserButton avatar to match boxy Minecraft style */
+.glowstone-frame .cl-userButtonTrigger,
+.glowstone-frame .cl-avatarBox {
+  border-radius: 0 !important;
+  width: 30px;
+  height: 30px;
+}
+
 /* Classic Beveled Stone Buttons */
 button {
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  padding: 0.55rem 1rem;
+  padding: 0.55rem 0.95rem;
   background-color: #9e9e9e;
   color: #141414;
   border: 2px solid #141414;
   box-shadow: inset 3px 3px 0 #d6d6d6, inset -3px -3px 0 #595959;
   text-transform: uppercase;
+  transition: background-color 0.1s ease;
 }
 
 button:hover {
-  background-color: #b0b0b0;
+  background-color: #b5b5b5;
 }
 
 button:active {
@@ -126,7 +169,7 @@ button.primary-btn:hover {
   max-width: 1140px;
   width: 100%;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 1.75rem 1.5rem;
 }
 
 /* Account Banner */
@@ -135,7 +178,7 @@ button.primary-btn:hover {
   color: var(--panel-text);
   border: 3px solid #141414;
   box-shadow: inset 4px 4px 0 #ffffff, inset -4px -4px 0 #707070;
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   margin-bottom: 1.5rem;
   display: flex;
   justify-content: space-between;
@@ -146,7 +189,7 @@ button.primary-btn:hover {
 
 .toolbar {
   display: flex;
-  gap: 1rem;
+  gap: 0.85rem;
   margin-bottom: 1.75rem;
   flex-wrap: wrap;
 }
@@ -161,6 +204,12 @@ button.primary-btn:hover {
   box-shadow: inset 3px 3px 0 #000000;
   color: #ffffff;
   font-size: 0.95rem;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  outline: none;
+  border-color: var(--grass-highlight);
 }
 
 .search-input {
@@ -184,6 +233,11 @@ button.primary-btn:hover {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  transition: transform 0.12s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
 }
 
 .card-header {
@@ -207,6 +261,7 @@ button.primary-btn:hover {
   background-color: #373737;
   color: #ffffff;
   border: 2px solid #141414;
+  white-space: nowrap;
 }
 
 .card-desc {
@@ -220,7 +275,7 @@ button.primary-btn:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
   background-color: #b5b5b5;
   padding: 0.85rem;
   border: 2px solid #707070;
@@ -278,9 +333,10 @@ button.primary-btn:hover {
 }
 
 .craft-arrow {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 900;
   color: #4a4a4a;
+  user-select: none;
 }
 
 .output-count {
@@ -297,6 +353,7 @@ button.primary-btn:hover {
   font-size: 0.8rem;
   color: #333333;
   font-weight: 700;
+  margin-top: auto;
 }
 
 .steps-list {
@@ -320,4 +377,86 @@ button.primary-btn:hover {
 
 .footer strong {
   color: var(--grass-highlight);
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.9rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-controls button {
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .search-input,
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .grid-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Small Phone Screens (under 420px) */
+@media (max-width: 420px) {
+  .brand h1 {
+    font-size: 1.45rem;
+  }
+
+  .crafting-station {
+    padding: 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .crafting-grid {
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(3, 38px);
+    gap: 2px;
+  }
+
+  .crafting-slot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .crafting-slot svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .output-slot {
+    width: 46px;
+    height: 46px;
+  }
+
+  .output-slot svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .craft-arrow {
+    font-size: 1.1rem;
+  }
 }
