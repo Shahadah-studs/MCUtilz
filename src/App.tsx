@@ -80,7 +80,7 @@ export default function App() {
             Techniques &amp; Guides
           </button>
 
-          {isLoaded && isSignedIn ? (
+                  {isLoaded && isSignedIn ? (
             <>
               <button
                 className={activeTab === 'saved' ? 'active-tab' : ''}
@@ -88,13 +88,16 @@ export default function App() {
               >
                 Saved ({savedIds.length})
               </button>
-              <UserButton />
+              <div className="glowstone-frame" title="Player Account">
+                <UserButton />
+              </div>
             </>
           ) : (
             <button className="primary-btn" onClick={handleSignIn}>
               {isLoaded ? 'Sign In' : 'Loading...'}
             </button>
           )}
+
         </nav>
       </header>
 
