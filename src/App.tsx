@@ -1,11 +1,13 @@
-import { useState } from 'react';
 import {
+  ClerkLoaded,
+  ClerkLoading,
   SignedIn,
   SignedOut,
   SignInButton,
   UserButton,
   useUser,
 } from '@clerk/clerk-react';
+
 import { RECIPES, TECHNIQUES } from './data/minecraftData';
 import { ItemIcon } from './components/ItemIcon';
 
@@ -85,6 +87,30 @@ export default function App() {
               <button className="primary-btn">Sign In</button>
             </SignInButton>
           </SignedOut>
+        <ClerkLoading>
+  <button className="primary-btn" disabled>
+    Loading Auth...
+  </button>
+</ClerkLoading>
+
+<ClerkLoaded>
+  <SignedIn>
+    <button
+      className={activeTab === 'saved' ? 'active-tab' : ''}
+      onClick={() => switchTab('saved')}
+    >
+      Saved ({savedIds.length})
+    </button>
+    <UserButton />
+  </SignedIn>
+
+  <SignedOut>
+    <SignInButton mode="modal">
+      <button className="primary-btn">Sign In</button>
+    </SignInButton>
+  </SignedOut>
+</ClerkLoaded>
+
         </nav>
       </header>
 
